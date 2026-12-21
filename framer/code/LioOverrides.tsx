@@ -19,7 +19,7 @@ import type { ComponentType } from "react"
 //  6. Playground ...... PlaygroundExtra, PlaygroundCuration, PlaygroundLightbox,
 //                       PortfolioStopMotion
 //  7. Home ............ HomeInfoToggle, HomeGalleryControls, HomeHoverGalleries,
-//                       HomeSpacingSync, HomeMetaProject, HomeKrisnaProject,
+//                       HomeSpacingSync, HomeMetaProject, HomeEuBrasilProject, HomeKrisnaProject,
 //                       HomeBormamProject, HomeBvlgariReplacement,
 //                       HomeExtraMedia, HomeBazaarMedia, UnniStickerMotion
 //
@@ -160,6 +160,7 @@ export function withLioLogo(Component): ComponentType {
                 />
                 <HomeMetaProject />
                 <HomeBormamProject />
+                <HomeEuBrasilProject />
                 <HomeKrisnaProject />
                 <HomeItauProject />
                 <HomeSpacingSync />
@@ -5124,7 +5125,7 @@ function HomeSpacingSync() {
     React.useEffect(() => {
         if (window.location.pathname.replace(/\/$/, "") !== "") return
         const HOSTS =
-            "[data-luci-meta-project],[data-luci-bormam-project],[data-luci-krisna-project],[data-luci-itau-project]"
+            "[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-krisna-project],[data-luci-itau-project]"
         const median = (v: number[]) => {
             const a = v.filter((n) => isFinite(n)).sort((x, y) => x - y)
             return a.length ? a[Math.floor(a.length / 2)] : NaN
@@ -5557,7 +5558,137 @@ function HomeBormamProject() {
     )
 }
 
-// Krisna na home, em 3º lugar (logo depois de Meta)
+// Eu Brasil na home, em 3º lugar (logo depois de Meta); Krisna vem em seguida
+const EUBRASIL_BASE =
+    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@2a9bfea3b0f67ba075259d49a4f1f125190e1d0c/eubrasil/"
+const EUBRASIL_ITEMS: [string, string, number, number, boolean][] = [
+    ["eubrasil-02-logotipo-movimento", "Eu Brasil — Logotipo em movimento", 960, 450, true],
+    ["eubrasil-01-logotipo", "Eu Brasil — Logotipo", 1080, 1350, false],
+    ["eubrasil-03-emblemas", "Eu Brasil — Emblemas", 960, 432, true],
+    ["eubrasil-04-padroes", "Eu Brasil — Padrões", 1080, 1350, false],
+    ["eubrasil-05-instagram", "Eu Brasil — Instagram", 1080, 1350, false],
+]
+const EUBRASIL_TEXT =
+    "Branding e identidade visual da Eu Brasil, marca de cultura e entretenimento criada por duas arquitetas e urbanistas para contar histórias do Brasil que a gente não aprendeu na escola. A identidade mistura o lado popular e festivo do Brasil com a precisão de quem desenha cidades: cor forte, tipografia condensada, padrões geométricos e ilustração de traço solto. Estratégia e conteúdo por Solar Studio e Messa Assessoria."
+
+function HomeEuBrasilProject() {
+    const [target, setTarget] = React.useState<HTMLElement | null>(null)
+    React.useEffect(() => {
+        if (window.location.pathname.replace(/\/$/, "") !== "") return
+        if (document.body.dataset.luciEubrasilOwner) return
+        document.body.dataset.luciEubrasilOwner = "true"
+        let host: HTMLElement | null = null
+        const find = () => {
+            if (host?.isConnected) return
+            const meta = document.querySelector<HTMLElement>("[data-luci-meta-project]")
+            const native = Array.from(
+                document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
+            ).find(
+                (b) =>
+                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-krisna-project],[data-luci-itau-project],[data-luci-home-clone]") &&
+                    b.getBoundingClientRect().height > 0
+            )
+            if (!meta || !native) return
+            host = document.createElement("div")
+            host.dataset.luciEubrasilProject = "true"
+            host.style.width = "100%"
+            host.style.minWidth = "0"
+            meta.insertAdjacentElement("afterend", host)
+            const bar = native.cloneNode(true) as HTMLElement
+            bar.removeAttribute("data-luci-info-open")
+            bar.querySelectorAll("[data-luci-gallery-buttons]").forEach((n) => n.remove())
+            bar.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"))
+            const set = (sel: string, text: string) => {
+                const el = bar.querySelector(sel + " p")
+                if (el) el.textContent = text
+            }
+            set('[data-framer-name="TItle"]', "Eu Brasil")
+            set('[data-framer-name="Category"]', "Branding")
+            const details = bar.querySelector('[data-framer-name="Details"]')
+            const yearP = details?.lastElementChild?.querySelector("p")
+            if (yearP && /\d{4}/.test(yearP.textContent || "")) yearP.textContent = "2026"
+            const info = bar.querySelector('[data-framer-name="Info"] p')
+            if (info) info.textContent = EUBRASIL_TEXT
+            const slot = document.createElement("div")
+            slot.dataset.luciMetaSlot = "true"
+            slot.style.position = "sticky"
+            slot.style.height = "45px"
+            slot.style.marginBottom = "18px"
+            slot.style.zIndex = "8"
+            const sticky = native.parentElement
+            const top = sticky ? getComputedStyle(sticky).top : "0px"
+            slot.style.top = top && top !== "auto" ? top : "0px"
+            bar.style.position = "absolute"
+            bar.style.top = "0"
+            bar.style.left = "0"
+            bar.style.right = "0"
+            bar.style.background = getComputedStyle(native).backgroundColor
+            slot.appendChild(bar)
+            host.appendChild(slot)
+            setTarget(host)
+        }
+        find()
+        const observer = new LuciObserver(find)
+        observer.observe(document.body, { childList: true, subtree: true })
+        return () => {
+            observer.disconnect()
+            host?.remove()
+            delete document.body.dataset.luciEubrasilOwner
+        }
+    }, [])
+    if (!target) return null
+    return createPortal(
+        <div
+            data-luci-home-gallery="regular"
+            style={{ display: "flex", gap: 20, width: "100%", overflowX: "auto", alignItems: "flex-start" }}
+        >
+            {EUBRASIL_ITEMS.map(([file, caption, w, h, video]) => (
+                <article
+                    key={file}
+                    data-framer-name="Project Item Added EuBrasil"
+                    data-luci-home-card="regular"
+                    style={{ minWidth: 0, fontFamily: '"Fragment Mono", monospace' }}
+                >
+                    <div data-framer-name="Content Wrapper" style={{ width: "100%", overflow: "hidden" }}>
+                        {video ? (
+                            <video
+                                src={EUBRASIL_BASE + file + ".mp4"}
+                                poster={EUBRASIL_BASE + file + ".jpg"}
+                                aria-label={caption}
+                                width={w}
+                                height={h}
+                                muted
+                                data-luci-autoplay=""
+                                loop
+                                playsInline
+                                controls={false}
+                                preload="metadata"
+                                style={{ display: "block", width: "100%", height: "auto", aspectRatio: w + " / " + h }}
+                            />
+                        ) : (
+                            <img
+                                src={EUBRASIL_BASE + file + ".jpg"}
+                                alt={caption}
+                                width={w}
+                                height={h}
+                                loading="lazy"
+                                decoding="async"
+                                draggable={false}
+                                style={{ display: "block", width: "100%", height: "auto", objectFit: "cover" }}
+                            />
+                        )}
+                    </div>
+                    <p style={{ fontSize: 12, lineHeight: 1.3, margin: "10px 0 0", textTransform: "uppercase" }}>
+                        {caption}
+                    </p>
+                </article>
+            ))}
+        </div>,
+        target
+    )
+}
+
+// Krisna na home, em 4º lugar (logo depois de Eu Brasil)
 function HomeKrisnaProject() {
     const [target, setTarget] = React.useState<HTMLElement | null>(null)
     React.useEffect(() => {
@@ -5567,12 +5698,12 @@ function HomeKrisnaProject() {
         let host: HTMLElement | null = null
         const find = () => {
             if (host?.isConnected) return
-            const meta = document.querySelector<HTMLElement>("[data-luci-meta-project]")
+            const meta = document.querySelector<HTMLElement>("[data-luci-eubrasil-project]")
             const native = Array.from(
                 document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
             ).find(
                 (b) =>
-                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-itau-project],[data-luci-home-clone]") &&
+                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-itau-project],[data-luci-home-clone]") &&
                     b.getBoundingClientRect().height > 0
             )
             if (!meta || !native) return
@@ -5672,7 +5803,7 @@ function HomeItauProject() {
                 document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
             ).find(
                 (b) =>
-                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-krisna-project],[data-luci-home-clone]") &&
+                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-krisna-project],[data-luci-home-clone]") &&
                     b.getBoundingClientRect().height > 0
             )
             if (!meta || !native) return
