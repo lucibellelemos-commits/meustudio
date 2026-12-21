@@ -1857,7 +1857,7 @@ const BRANDING_ENTRIES: WorkEntry[] = [
 
 // Índice de branding com motion (abre no lugar das imagens nos projetos de identidade visual)
 const BRAND_INDEX_JS =
-    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@381e2cbd0e5c0a16c93eb00bc88aa8d0d0857326/brand/brand-index.js"
+    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@00a930cdfde2570a95d5770d0573837511168576/brand/brand-index.js"
 const BRAND_INDEX_NAMES = new Set([
     "Krisna — The Technique",
     "Sky Hour",
@@ -1888,9 +1888,11 @@ function loadBrandIndex(): Promise<void> {
 }
 function BrandIndexStage({
     name,
+    media,
     fallback,
 }: {
     name: string
+    media: WorkMedia[]
     fallback: React.ReactNode
 }) {
     const ref = React.useRef<HTMLDivElement>(null)
@@ -1901,7 +1903,7 @@ function BrandIndexStage({
             .then(() => {
                 const api = (window as any).LuciBrandIndex
                 if (!alive || !ref.current || !api) return
-                if (!api.mount(ref.current, name)) setFailed(true)
+                if (!api.mount(ref.current, name, media)) setFailed(true)
             })
             .catch(() => alive && setFailed(true))
         return () => {
@@ -2457,10 +2459,13 @@ function WorkTemplate() {
                                 ))}
                             </div>
                             )
-                            return BRAND_INDEX_NAMES.has(opened.title) ? (
+                            // todos os projetos de branding abrem no mesmo índice
+                            return BRAND_INDEX_NAMES.has(opened.title) ||
+                                opened.area === "branding" ? (
                                 <BrandIndexStage
                                     key={opened.title}
                                     name={opened.title}
+                                    media={opened.media}
                                     fallback={story}
                                 />
                             ) : (
@@ -3992,22 +3997,22 @@ const NEW_PG_MEDIA = [
     {
         caption: "Volvo — Filme experimental",
         poster: "https://framerusercontent.com/images/Axlzc9A9BalvzKa9VzKO5kTErdU.png?width=640&height=1138",
-        src: "https://framerusercontent.com/assets/VaypxT3QW5qHcVgpQP5qTKnNg.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/VaypxT3QW5qHcVgpQP5qTKnNg.mp4",
     },
     {
         caption: "Objetos em equilíbrio",
         poster: "https://framerusercontent.com/images/dd0AbO39pQsVF2TYVQXgLKcm8.png?width=640&height=1138",
-        src: "https://framerusercontent.com/assets/Npz9Tvo5XxMQlZeFgUdo3JWoeE.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/Npz9Tvo5XxMQlZeFgUdo3JWoeE.mp4",
     },
     {
         caption: "Avião — Estudo de movimento",
         poster: "https://framerusercontent.com/images/w4z9jAHX2Qq56crJZ7LqkwHwlIU.png?width=640&height=360",
-        src: "https://framerusercontent.com/assets/1HGMl1wP5RoYUCCVaJgTp2umRu4.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/1HGMl1wP5RoYUCCVaJgTp2umRu4.mp4",
     },
     {
         caption: "Moda — Filme experimental",
         poster: "https://framerusercontent.com/images/6f76G0E2l6BpFUl4gkSnAy5vBA.png?width=640&height=1138",
-        src: "https://framerusercontent.com/assets/pYGdvO7rXavEdlLnzSyg9PHfzTI.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/pYGdvO7rXavEdlLnzSyg9PHfzTI.mp4",
     },
     {
         caption: "Piscina — Estudo de imagem",
@@ -4017,7 +4022,7 @@ const NEW_PG_MEDIA = [
 ]
 const NEW_UNNI_MEDIA = {
     poster: "https://framerusercontent.com/images/zIeTLcnVNBmIWiKxWz6LrecpKy8.png?width=640&height=1138",
-    src: "https://framerusercontent.com/assets/orIfyOB8gKxFrfUX9nVRCfHHbc.mp4",
+    src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/orIfyOB8gKxFrfUX9nVRCfHHbc.mp4",
 }
 
 const NEW_MEDIA_CSS = `
@@ -4141,17 +4146,17 @@ const WORK_BATCH_MEDIA = {
                 {
                     caption: "Itaú — Cena na orla",
                     poster: "https://framerusercontent.com/images/KoN3OS3rPvLIVn2qGwHti5Fve9g.jpg?width=1080&height=1920",
-                    src: "https://framerusercontent.com/assets/GfrwRnlX2VKqw6qoqNy60cvE.mp4",
+                    src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/GfrwRnlX2VKqw6qoqNy60cvE.mp4",
                 },
                 {
                     caption: "Itaú — Bicicletas em movimento",
                     poster: "https://framerusercontent.com/images/ZTEtTxx12yLWlirxM6ugS0aw0.jpg?width=1080&height=1920",
-                    src: "https://framerusercontent.com/assets/GoqSY4MPFAecIptMY6Rd8HQSuzw.mp4",
+                    src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/GoqSY4MPFAecIptMY6Rd8HQSuzw.mp4",
                 },
                 {
                     caption: "Itaú — Cena urbana",
                     poster: "https://framerusercontent.com/images/5L2T5odukCJl0lgGmho3wwj0GYo.jpg?width=1080&height=1920",
-                    src: "https://framerusercontent.com/assets/pp0i3B1xXru6N4aGQW6vJDVfKo.mp4",
+                    src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/pp0i3B1xXru6N4aGQW6vJDVfKo.mp4",
                 },
             ],
         },
@@ -4163,7 +4168,7 @@ const WORK_BATCH_MEDIA = {
                 {
                     caption: "Loucos por manteiga",
                     poster: "https://framerusercontent.com/images/iKW2zARXewVE3M06SSx2j77ab4.jpg?width=720&height=1280",
-                    src: "https://framerusercontent.com/assets/QixovAYPYP047FIu2pJxYoXtjQ.mp4",
+                    src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/QixovAYPYP047FIu2pJxYoXtjQ.mp4",
                 },
             ],
         },
@@ -4177,12 +4182,12 @@ const WORK_BATCH_MEDIA = {
                 {
                     caption: "Moda — Filme",
                     poster: "https://framerusercontent.com/images/aRARAIoYHPaHXYX3cnGoXWOVbxE.jpg?width=720&height=1280",
-                    src: "https://framerusercontent.com/assets/pYGdvO7rXavEdlLnzSyg9PHfzTI.mp4",
+                    src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/pYGdvO7rXavEdlLnzSyg9PHfzTI.mp4",
                 },
                 {
                     caption: "Moda — Composição animada",
                     poster: "https://framerusercontent.com/images/9fEaqScMZ5GsZuhXxc7RV3YT1rA.jpg?width=720&height=898",
-                    src: "https://framerusercontent.com/assets/gcPaue6SbTueOTX5RW4VJklK3I.mp4",
+                    src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/gcPaue6SbTueOTX5RW4VJklK3I.mp4",
                 },
             ],
         },
@@ -4242,7 +4247,7 @@ const WORK_BATCH_MEDIA = {
             media: [
                 {
                     poster: "https://framerusercontent.com/images/PZ45L7VluzCwS3vQ3Pekes2v5QQ.jpg?width=720&height=908",
-                    src: "https://framerusercontent.com/assets/53FEwI3nferzmzjnxyxCU83T6DI.mp4",
+                    src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/53FEwI3nferzmzjnxyxCU83T6DI.mp4",
                     caption: "Chanel — Processo e retoque 3D",
                 },
             ],
@@ -4751,7 +4756,7 @@ function PlaygroundLightbox() {
                     ) {
                         const video = card.querySelector("video")
                         const replacement =
-                            "https://framerusercontent.com/assets/D00UkTmpyi7hkwjhGDv1iNzM.mp4"
+                            "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/D00UkTmpyi7hkwjhGDv1iNzM.mp4"
                         if (video && video.src !== replacement) {
                             video.src = replacement
                             video.poster =
@@ -5057,12 +5062,12 @@ function PlaygroundLightbox() {
 const HOME_BAZAAR_NEW = [
     {
         poster: "https://framerusercontent.com/images/kDCv3QL4OXTzT4W6xN0dmDUMvY.jpg?width=720&height=1280",
-        src: "https://framerusercontent.com/assets/XqcG1FnFvh7LNxFdHldlTRrwct0.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/XqcG1FnFvh7LNxFdHldlTRrwct0.mp4",
         caption: "Bazaar — Filme editorial",
     },
     {
         poster: "https://framerusercontent.com/images/DQ8hrWas1DgrlQCzLp6Dd45cGPA.jpg?width=1280&height=266",
-        src: "https://framerusercontent.com/assets/Q0NyP1jVMFacfT3yOSggEwcpPig.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/Q0NyP1jVMFacfT3yOSggEwcpPig.mp4",
         caption: "Bazaar — Teaser",
     },
     {
@@ -5072,15 +5077,15 @@ const HOME_BAZAAR_NEW = [
     },
     {
         poster: "https://framerusercontent.com/images/WJ8xpUbpFZB8ayzQ7gMg0P4kRMU.jpg?width=720&height=1280",
-        src: "https://framerusercontent.com/assets/lJ3p2DjR2UuAnaOVOEdYYdkXYA.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/lJ3p2DjR2UuAnaOVOEdYYdkXYA.mp4",
         caption: "Bazaar — Motion editorial",
     },
     {
-        src: "https://framerusercontent.com/assets/aOJERhlNzb8irsE8rZjdRNrSzWY.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/aOJERhlNzb8irsE8rZjdRNrSzWY.mp4",
         caption: "Bazaar — Bolsas em movimento",
     },
     {
-        src: "https://framerusercontent.com/assets/pzeiPD2mYj7jUBMnT5GkXgWM5Fc.mp4",
+        src: "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/pzeiPD2mYj7jUBMnT5GkXgWM5Fc.mp4",
         caption: "Bazaar Man — Jesuíta Barbosa",
     },
     {
@@ -5368,10 +5373,10 @@ function HomeMetaProject() {
                 }}
             >
                 {[
-                    "https://framerusercontent.com/assets/ermTHtqFbrA7h37yoLLTmCE.mp4",
-                    "https://framerusercontent.com/assets/o3lO91SC4SqnnM54GVZDKIoVgk.mp4",
-                    "https://framerusercontent.com/assets/ryH0V7Z96wbISKzOKuO3z3Yc.mp4",
-                    "https://framerusercontent.com/assets/t7ydv4SSqnXJES0imRAAEP2ZYXU.mp4",
+                    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/ermTHtqFbrA7h37yoLLTmCE.mp4",
+                    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/o3lO91SC4SqnnM54GVZDKIoVgk.mp4",
+                    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/ryH0V7Z96wbISKzOKuO3z3Yc.mp4",
+                    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/t7ydv4SSqnXJES0imRAAEP2ZYXU.mp4",
                 ].map((src, index) => (
                     <article
                         key={src}
@@ -5385,6 +5390,7 @@ function HomeMetaProject() {
                         >
                             <video
                                 src={src}
+                                poster={src.replace(/\.mp4$/, ".jpg")}
                                 aria-label={"Meta — Filme " + (index + 1)}
                                 muted
                                 data-luci-autoplay=""
@@ -5819,7 +5825,7 @@ function HomeBvlgariReplacement() {
             <style>{"[data-luci-bvg-old]{display:none!important}"}</style>
             {[
                 "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@0e50aa54f9040e2bd842ef1c1893176785597453/v/6t3XxJr0S3NUHnrlMq3CGH5rOpM.mp4",
-                "https://framerusercontent.com/assets/7cfKh5U9AobXksQkQDj9QANXwD0.mp4",
+                "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/7cfKh5U9AobXksQkQDj9QANXwD0.mp4",
                 "https://framerusercontent.com/images/XDQWC2A4GahUgVtGPHdnQQheJE.jpg",
                 "https://framerusercontent.com/images/Kxyem7l6N29Oixv4d2ctFpu2KEc.jpg?width=2160&height=2880",
                 "https://framerusercontent.com/images/7CHXbdkgMzwdHjoHBB2aRiueAmk.jpg?width=1122&height=1496",
@@ -6257,7 +6263,7 @@ function BritneyRemakeVideo() {
             <style>{`[data-luci-britney-media]>div:not(.luci-britney-video){display:none!important}[data-luci-britney-media]{display:flex!important;align-items:center;justify-content:center}[data-luci-britney-media] video{width:100%!important;height:100%!important;object-fit:contain!important}`}</style>
             <video
                 className="luci-britney-video"
-                src="https://framerusercontent.com/assets/D00UkTmpyi7hkwjhGDv1iNzM.mp4"
+                src="https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@eff996aa4510bf01d6722f05dd36423a6739c54e/v/D00UkTmpyi7hkwjhGDv1iNzM.mp4"
                 poster="https://framerusercontent.com/images/M2UQetPruMaaECmXRqbengIWDg.jpg?width=716&height=806"
                 aria-label="Remake Britney"
                 data-luci-autoplay=""
