@@ -5560,11 +5560,11 @@ function HomeBormamProject() {
 
 // Eu Brasil na home, em 3º lugar (logo depois de Meta); Krisna vem em seguida
 const EUBRASIL_BASE =
-    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@2a9bfea3b0f67ba075259d49a4f1f125190e1d0c/eubrasil/"
+    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@0264e00d765603a50351bdf74d283c0134700f0c/eubrasil/"
 const EUBRASIL_ITEMS: [string, string, number, number, boolean][] = [
-    ["eubrasil-02-logotipo-movimento", "Eu Brasil — Logotipo em movimento", 960, 450, true],
+    ["eubrasil-02-logotipo-movimento", "Eu Brasil — Logotipo em movimento", 720, 900, true],
     ["eubrasil-01-logotipo", "Eu Brasil — Logotipo", 1080, 1350, false],
-    ["eubrasil-03-emblemas", "Eu Brasil — Emblemas", 960, 432, true],
+    ["eubrasil-03-emblemas", "Eu Brasil — Emblemas", 720, 900, true],
     ["eubrasil-04-padroes", "Eu Brasil — Padrões", 1080, 1350, false],
     ["eubrasil-05-instagram", "Eu Brasil — Instagram", 1080, 1350, false],
 ]
