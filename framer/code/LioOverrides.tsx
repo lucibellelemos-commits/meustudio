@@ -3275,6 +3275,10 @@ const HOME_HOVER_CSS = `
 
 [data-luci-home-gallery] > article[data-luci-home-card] > [data-framer-name="Content Wrapper"]{aspect-ratio:auto!important;height:auto!important;min-height:0!important}
 [data-luci-home-gallery] > article[data-luci-home-card] video{display:block!important;width:100%!important;height:auto!important;max-width:none!important;object-fit:contain!important}
+/* antes de medir a mídia: já nasce com a largura e a altura finais (4:5), sem salto entre os projetos */
+[data-luci-home-gallery] > [data-luci-home-card]:not([data-luci-natural]){flex:0 0 calc(0.82*(100% - (var(--luci-visible-count,3) - 1)*var(--luci-gallery-gap))/var(--luci-visible-count,3))!important;width:calc(0.82*(100% - (var(--luci-visible-count,3) - 1)*var(--luci-gallery-gap))/var(--luci-visible-count,3))!important}
+[data-luci-home-gallery] > [data-luci-home-card]:not([data-luci-natural]) [data-framer-name="Content Wrapper"]{aspect-ratio:4 / 5!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+[data-luci-home-gallery] > [data-luci-home-card]:not([data-luci-natural]) [data-framer-name="Content Wrapper"] :is(video,img){width:100%!important;height:100%!important;object-fit:cover!important}
 
 body[data-luci-hover-owner] [data-framer-name="Sticky Area"],body[data-luci-hover-owner] [data-framer-name="Sticky Area"] *{pointer-events:none!important}
 body[data-luci-hover-owner] [data-framer-name="Sticky Area"] [data-framer-name="Project Bar"],body[data-luci-hover-owner] [data-framer-name="Sticky Area"] [data-framer-name="Project Bar"] *{pointer-events:auto!important}
