@@ -1217,7 +1217,12 @@ const AREA_DATA = [
     [
         "design-grafico",
         "Design gráfico",
-        "Ilustração, layouts e peças editoriais que levam a identidade para diferentes formatos.",
+        "Layouts e peças editoriais que levam a identidade para diferentes formatos.",
+    ],
+    [
+        "ilustracao",
+        "Ilustração",
+        "Ilustrações desenhadas à mão e animadas para campanhas, editoriais e estudos autorais.",
     ],
 ]
 const WORK_CSS = `
@@ -1952,7 +1957,7 @@ const GUCCI_ENTRY: WorkEntry = {
     })),
     key: "design-grafico:Gucci 1997",
     title: "Gucci 1997 — Estudo de ilustração",
-    area: "design-grafico",
+    area: "ilustracao",
     description: GUCCI_TEXT,
     src: GUCCI_BASE + GUCCI_FILES[0],
     poster: "",
@@ -1977,7 +1982,7 @@ const SPRINGS_ENTRY: WorkEntry = {
     ],
     key: "motion:Springs Natal",
     title: "Springs — Natal",
-    area: "motion",
+    area: "ilustracao",
     description:
         "Ilustração e animação da campanha de Natal da Springs. Em traço desenhado à mão, um conversível atravessa a neve levando a árvore, os presentes e o secador “Too hot to hide”, até a estrada virar um campo de flores e o filme fechar no logo da marca.",
     src: SPRINGS_BASE_W + "springs-natal-filme.mp4",
