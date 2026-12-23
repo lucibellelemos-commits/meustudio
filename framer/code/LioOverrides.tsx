@@ -63,8 +63,26 @@ export const withArquivo = withText("Arquivo")
 export const withContato = withText("Contato")
 
 export const withIntro = withText(
-    "LUCI Studio é um estúdio de design gráfico e interativo que trabalha na interseção entre design, tecnologia e cultura."
+    "LUCI Studio faz design gráfico e interativo na interseção entre tecnologia e cultura."
 )
+
+// Revisão de texto: repetições e frases truncadas nos textos que vêm do CMS
+const TEXT_FIXES: [string, string][] = [
+    [
+        "texturas e bolsas desenhadas à mão e desenhos esquemáticos das peças, que mostram",
+        "ilustrações à mão de texturas e bolsas e desenhos esquemáticos das peças, que mostram",
+    ],
+    [
+        "comunicam lançamentos e valores da marca de forma coesa nos canais digitais",
+        "comunicam lançamentos e valores com coesão nos canais digitais",
+    ],
+    [
+        "para os mercados de saúde, bem-estar e estética, no Brasil e no exterior.",
+        "para os mercados de saúde, bem-estar e estética.",
+    ],
+]
+const fixText = (s: string) =>
+    TEXT_FIXES.reduce((acc, [a, b]) => (acc.includes(a) ? acc.split(a).join(b) : acc), s)
 
 // Ajustes gerais: celular, legendas e contraste
 const SITE_FIX_CSS = `
@@ -346,6 +364,8 @@ function LinkedInFix() {
                     const box = el.closest('[data-framer-component-type="RichTextContainer"]') as HTMLElement | null
                     ;(box || (el as HTMLElement)).style.display = "none"
                 }
+                if (TEXT_FIXES.some(([a]) => t.includes(a)))
+                    el.textContent = fixText(el.textContent || "")
                 if (/@?luci\.lemos\b/.test(t) && !t.includes("@lucistudio"))
                     el.textContent = (el.textContent || "").replace(/@?luci\.lemos\b/g, "@LUCIstudio___")
             })
@@ -1722,7 +1742,7 @@ const KRISNA_ITEMS: [string, string, number, number][] = [
     ["06-turma.jpg", "The Technique — Turma", 900, 1350],
 ]
 const KRISNA_TEXT =
-    "Identidade visual da KRISNA, maquiadora e hair stylist de beleza editorial, e da The Technique, sua formação presencial de maquiagem. Sistema em preto, branco e cinza com acento lavanda, tipografia Geist e Geist Mono e um site para beleza editorial, cabelo e educação."
+    "Identidade visual da KRISNA, maquiadora e hair stylist de beleza editorial, e da The Technique, sua formação presencial de maquiagem. O sistema em preto, branco e cinza com acento lavanda usa as fontes Geist e Geist Mono e se estende ao site da marca."
 const KRISNA_ENTRY: WorkEntry = {
     media: KRISNA_ITEMS.map(([file]) => ({
         src: KRISNA_BASE + file,
@@ -1817,7 +1837,7 @@ const BRANDING_ENTRIES: WorkEntry[] = [
         title: "Messa",
         area: "branding",
         description:
-            "Identidade visual da Messa, assessoria de gestão de redes sociais, produção de conteúdo, branding e anúncios. Sistema com degradês vibrantes aplicado em papelaria, redes sociais e painel.",
+            "Identidade visual da Messa, assessoria de redes sociais, produção de conteúdo, branding e anúncios. O sistema de degradês vibrantes se aplica a papelaria, posts e painel.",
         src: BRANDING_BASE + "messa-01.jpg",
         poster: "",
         video: false,
@@ -2086,8 +2106,9 @@ function WorkTemplate() {
                         key,
                         title,
                         area: id,
-                        description:
-                            row.querySelector("dialog p")?.textContent || "",
+                        description: fixText(
+                            row.querySelector("dialog p")?.textContent || ""
+                        ),
                         src,
                         poster: video?.poster || "",
                         video: !!video,
@@ -5569,7 +5590,7 @@ const EUBRASIL_ITEMS: [string, string, number, number, boolean][] = [
     ["eubrasil-05-instagram", "Eu Brasil — Instagram", 1080, 1350, false],
 ]
 const EUBRASIL_TEXT =
-    "Branding e identidade visual da Eu Brasil, marca de cultura e entretenimento criada por duas arquitetas e urbanistas para contar histórias do Brasil que a gente não aprendeu na escola. A identidade mistura o lado popular e festivo do Brasil com a precisão de quem desenha cidades: cor forte, tipografia condensada, padrões geométricos e ilustração de traço solto. Estratégia e conteúdo por Solar Studio e Messa Assessoria."
+    "Branding e identidade visual da Eu Brasil, marca de cultura e entretenimento criada por duas arquitetas e urbanistas para contar histórias do Brasil que a gente não aprendeu na escola. A identidade mistura o lado popular e festivo do país com a precisão de quem desenha cidades: cor forte, tipografia condensada, padrões geométricos e ilustração de traço solto. Estratégia e conteúdo por Solar Studio e Messa Assessoria."
 
 function HomeEuBrasilProject() {
     const [target, setTarget] = React.useState<HTMLElement | null>(null)
