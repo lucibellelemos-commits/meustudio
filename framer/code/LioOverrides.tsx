@@ -179,9 +179,8 @@ export function withLioLogo(Component): ComponentType {
                 <HomeMetaProject />
                 <HomeBormamProject />
                 <HomeEuBrasilProject />
-                <HomeSpringsProject />
                 <HomeKrisnaProject />
-                <HomeItauProject />
+                <HomeSpringsProject />
                 <HomeSpacingSync />
                 <LinkedInFix />
                 <ContactTitle />
@@ -5738,7 +5737,7 @@ function HomeEuBrasilProject() {
     )
 }
 
-// Springs — campanha de Natal na home, logo depois de Eu Brasil
+// Springs — campanha de Natal na home, logo depois de Krisna (no lugar do Itaú storyboard)
 const SPRINGS_BASE =
     "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@274a68ad9e95428f6c0349bb52e3f7f43475cec5/springs/"
 const SPRINGS_ITEMS: [string, string, number, number, boolean][] = [
@@ -5760,7 +5759,7 @@ function HomeSpringsProject() {
         let host: HTMLElement | null = null
         const find = () => {
             if (host?.isConnected) return
-            const meta = document.querySelector<HTMLElement>("[data-luci-eubrasil-project]")
+            const meta = document.querySelector<HTMLElement>("[data-luci-krisna-project]")
             const native = Array.from(
                 document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
             ).find(
@@ -5878,9 +5877,7 @@ function HomeKrisnaProject() {
         let host: HTMLElement | null = null
         const find = () => {
             if (host?.isConnected) return
-            const meta =
-                document.querySelector<HTMLElement>("[data-luci-springs-project]") ||
-                document.querySelector<HTMLElement>("[data-luci-eubrasil-project]")
+            const meta = document.querySelector<HTMLElement>("[data-luci-eubrasil-project]")
             const native = Array.from(
                 document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
             ).find(
