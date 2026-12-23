@@ -179,6 +179,7 @@ export function withLioLogo(Component): ComponentType {
                 <HomeMetaProject />
                 <HomeBormamProject />
                 <HomeEuBrasilProject />
+                <HomeSpringsProject />
                 <HomeKrisnaProject />
                 <HomeItauProject />
                 <HomeSpacingSync />
@@ -1960,8 +1961,35 @@ const GUCCI_ENTRY: WorkEntry = {
     ratio: 0.8,
 }
 
+const SPRINGS_BASE_W =
+    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@274a68ad9e95428f6c0349bb52e3f7f43475cec5/springs/"
+const SPRINGS_ENTRY: WorkEntry = {
+    media: [
+        {
+            src: SPRINGS_BASE_W + "springs-natal-filme.mp4",
+            poster: SPRINGS_BASE_W + "springs-natal-filme.jpg",
+            video: true,
+        },
+        ...["carro", "piscada", "secador", "estrada-flores", "logo"].map((f) => ({
+            src: SPRINGS_BASE_W + "springs-" + f + ".jpg",
+            poster: "",
+            video: false,
+        })),
+    ],
+    key: "motion:Springs Natal",
+    title: "Springs — Natal",
+    area: "motion",
+    description:
+        "Ilustração e animação da campanha de Natal da Springs. Em traço desenhado à mão, um conversível atravessa a neve levando a árvore, os presentes e o secador “Too hot to hide”, até a estrada virar um campo de flores e o filme fechar no logo da marca.",
+    src: SPRINGS_BASE_W + "springs-natal-filme.mp4",
+    poster: SPRINGS_BASE_W + "springs-natal-filme.jpg",
+    video: true,
+    ratio: 1.78,
+}
+
 const WORK_PRIORITY = [
     "Harper’s Bazaar — Retoque 3D",
+    "Springs — Natal",
     "Porsche × Louis Vuitton",
     "Krisna — The Technique",
     "Itaú Personnalité — Storyboard",
@@ -2121,6 +2149,7 @@ function WorkTemplate() {
             if (!keys.has(KRISNA_ENTRY.key)) found.push(KRISNA_ENTRY)
             if (!keys.has(ITAU_ENTRY.key)) found.push(ITAU_ENTRY)
             if (!keys.has(GUCCI_ENTRY.key)) found.push(GUCCI_ENTRY)
+            if (!keys.has(SPRINGS_ENTRY.key)) found.push(SPRINGS_ENTRY)
             BRANDING_ENTRIES.forEach((e) => {
                 if (!keys.has(e.key)) found.push(e)
             })
@@ -5146,7 +5175,7 @@ function HomeSpacingSync() {
     React.useEffect(() => {
         if (window.location.pathname.replace(/\/$/, "") !== "") return
         const HOSTS =
-            "[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-krisna-project],[data-luci-itau-project]"
+            "[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-springs-project],[data-luci-krisna-project],[data-luci-itau-project]"
         const median = (v: number[]) => {
             const a = v.filter((n) => isFinite(n)).sort((x, y) => x - y)
             return a.length ? a[Math.floor(a.length / 2)] : NaN
@@ -5606,7 +5635,7 @@ function HomeEuBrasilProject() {
                 document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
             ).find(
                 (b) =>
-                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-krisna-project],[data-luci-itau-project],[data-luci-home-clone]") &&
+                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-springs-project],[data-luci-krisna-project],[data-luci-itau-project],[data-luci-home-clone]") &&
                     b.getBoundingClientRect().height > 0
             )
             if (!meta || !native) return
@@ -5709,6 +5738,136 @@ function HomeEuBrasilProject() {
     )
 }
 
+// Springs — campanha de Natal na home, logo depois de Eu Brasil
+const SPRINGS_BASE =
+    "https://cdn.jsdelivr.net/gh/lucibellelemos-commits/meustudio@274a68ad9e95428f6c0349bb52e3f7f43475cec5/springs/"
+const SPRINGS_ITEMS: [string, string, number, number, boolean][] = [
+    ["springs-natal-filme", "Springs — Filme de Natal", 1280, 720, true],
+    ["springs-carro", "Springs — Ilustração", 1080, 1440, false],
+    ["springs-piscada", "Springs — Ilustração", 1080, 1440, false],
+    ["springs-secador", "Springs — Ilustração", 1080, 1440, false],
+    ["springs-estrada-flores", "Springs — Ilustração", 1080, 1440, false],
+]
+const SPRINGS_TEXT =
+    "Ilustração e animação da campanha de Natal da Springs. Em traço desenhado à mão, um conversível atravessa a neve levando a árvore, os presentes e o secador “Too hot to hide”, até a estrada virar um campo de flores e o filme fechar no logo da marca."
+
+function HomeSpringsProject() {
+    const [target, setTarget] = React.useState<HTMLElement | null>(null)
+    React.useEffect(() => {
+        if (window.location.pathname.replace(/\/$/, "") !== "") return
+        if (document.body.dataset.luciSpringsOwner) return
+        document.body.dataset.luciSpringsOwner = "true"
+        let host: HTMLElement | null = null
+        const find = () => {
+            if (host?.isConnected) return
+            const meta = document.querySelector<HTMLElement>("[data-luci-eubrasil-project]")
+            const native = Array.from(
+                document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
+            ).find(
+                (b) =>
+                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-springs-project],[data-luci-krisna-project],[data-luci-itau-project],[data-luci-home-clone]") &&
+                    b.getBoundingClientRect().height > 0
+            )
+            if (!meta || !native) return
+            host = document.createElement("div")
+            host.dataset.luciSpringsProject = "true"
+            host.style.width = "100%"
+            host.style.minWidth = "0"
+            meta.insertAdjacentElement("afterend", host)
+            const bar = native.cloneNode(true) as HTMLElement
+            bar.removeAttribute("data-luci-info-open")
+            bar.querySelectorAll("[data-luci-gallery-buttons]").forEach((n) => n.remove())
+            bar.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"))
+            const set = (sel: string, text: string) => {
+                const el = bar.querySelector(sel + " p")
+                if (el) el.textContent = text
+            }
+            set('[data-framer-name="TItle"]', "Springs — Natal")
+            set('[data-framer-name="Category"]', "Ilustração, Motion")
+            const details = bar.querySelector('[data-framer-name="Details"]')
+            const yearP = details?.lastElementChild?.querySelector("p")
+            if (yearP && /\d{4}/.test(yearP.textContent || "")) yearP.textContent = "2026"
+            const info = bar.querySelector('[data-framer-name="Info"] p')
+            if (info) info.textContent = SPRINGS_TEXT
+            const slot = document.createElement("div")
+            slot.dataset.luciMetaSlot = "true"
+            slot.style.position = "sticky"
+            slot.style.height = "45px"
+            slot.style.marginBottom = "18px"
+            slot.style.zIndex = "8"
+            const sticky = native.parentElement
+            const top = sticky ? getComputedStyle(sticky).top : "0px"
+            slot.style.top = top && top !== "auto" ? top : "0px"
+            bar.style.position = "absolute"
+            bar.style.top = "0"
+            bar.style.left = "0"
+            bar.style.right = "0"
+            bar.style.background = getComputedStyle(native).backgroundColor
+            slot.appendChild(bar)
+            host.appendChild(slot)
+            setTarget(host)
+        }
+        find()
+        const observer = new LuciObserver(find)
+        observer.observe(document.body, { childList: true, subtree: true })
+        return () => {
+            observer.disconnect()
+            host?.remove()
+            delete document.body.dataset.luciSpringsOwner
+        }
+    }, [])
+    if (!target) return null
+    return createPortal(
+        <div
+            data-luci-home-gallery="regular"
+            style={{ display: "flex", gap: 20, width: "100%", overflowX: "auto", alignItems: "flex-start" }}
+        >
+            {SPRINGS_ITEMS.map(([file, caption, w, h, video]) => (
+                <article
+                    key={file}
+                    data-framer-name="Project Item Added Springs"
+                    data-luci-home-card="regular"
+                    style={{ minWidth: 0, fontFamily: '"Fragment Mono", monospace' }}
+                >
+                    <div data-framer-name="Content Wrapper" style={{ width: "100%", overflow: "hidden" }}>
+                        {video ? (
+                            <video
+                                src={SPRINGS_BASE + file + ".mp4"}
+                                poster={SPRINGS_BASE + file + ".jpg"}
+                                aria-label={caption}
+                                width={w}
+                                height={h}
+                                muted
+                                data-luci-autoplay=""
+                                loop
+                                playsInline
+                                controls={false}
+                                preload="metadata"
+                                style={{ display: "block", width: "100%", height: "auto", aspectRatio: w + " / " + h }}
+                            />
+                        ) : (
+                            <img
+                                src={SPRINGS_BASE + file + ".jpg"}
+                                alt={caption}
+                                width={w}
+                                height={h}
+                                loading="lazy"
+                                decoding="async"
+                                draggable={false}
+                                style={{ display: "block", width: "100%", height: "auto", objectFit: "cover" }}
+                            />
+                        )}
+                    </div>
+                    <p style={{ fontSize: 12, lineHeight: 1.3, margin: "10px 0 0", textTransform: "uppercase" }}>
+                        {caption}
+                    </p>
+                </article>
+            ))}
+        </div>,
+        target
+    )
+}
+
 // Krisna na home, em 4º lugar (logo depois de Eu Brasil)
 function HomeKrisnaProject() {
     const [target, setTarget] = React.useState<HTMLElement | null>(null)
@@ -5719,12 +5878,14 @@ function HomeKrisnaProject() {
         let host: HTMLElement | null = null
         const find = () => {
             if (host?.isConnected) return
-            const meta = document.querySelector<HTMLElement>("[data-luci-eubrasil-project]")
+            const meta =
+                document.querySelector<HTMLElement>("[data-luci-springs-project]") ||
+                document.querySelector<HTMLElement>("[data-luci-eubrasil-project]")
             const native = Array.from(
                 document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
             ).find(
                 (b) =>
-                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-itau-project],[data-luci-home-clone]") &&
+                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-springs-project],[data-luci-itau-project],[data-luci-home-clone]") &&
                     b.getBoundingClientRect().height > 0
             )
             if (!meta || !native) return
@@ -5824,7 +5985,7 @@ function HomeItauProject() {
                 document.querySelectorAll<HTMLElement>('[data-framer-name="Project Bar"]')
             ).find(
                 (b) =>
-                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-krisna-project],[data-luci-home-clone]") &&
+                    !b.closest("[data-luci-meta-project],[data-luci-bormam-project],[data-luci-eubrasil-project],[data-luci-springs-project],[data-luci-krisna-project],[data-luci-home-clone]") &&
                     b.getBoundingClientRect().height > 0
             )
             if (!meta || !native) return
